@@ -1,0 +1,14 @@
+export HOME="${HOME:-$(dscacheutil -q user -a name ${USER} | grep dir | cut -d' ' -f2)}"
+
+# locale
+export LANG=en_US.UTF-8
+export LC_ALL=en_US.UTF-8
+export LC_CTYPE=en_US.UTF-8
+
+# homebrew
+export HOMEBREW_NO_ANALYTICS=1
+eval "$(/opt/homebrew/bin/brew shellenv)"
+
+# ssh
+export SSH_AUTH_SOCK="$(launchctl print gui/$UID/com.openssh.ssh-agent | grep SSH_AUTH_SOCK\ =\> | awk '{print $3}')"
+ssh-add --apple-load-keychain 2>/dev/null

@@ -1,0 +1,48 @@
+# path
+export PATH="$HOME/.local/bin::/usr/local/sbin:/usr/sbin:/sbin:$PATH"
+
+# basics
+export EDITOR="vim"
+export BROWSER="firefox"
+export VISUAL="vim"
+
+# xdg
+export HOME="${HOME:-$(getent passwd ${USER} | cut -d: -f6)}"
+export XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-${HOME}/.config}"
+export XDG_DATA_HOME="${XDG_DATA_HOME:-${HOME}/.local/share}"
+export XDG_CACHE_HOME="${XDG_CACHE_HOME:-${HOME}/.cache}"
+export XDG_STATE_HOME="${XDG_STATE_HOME:-${HOME}/.local/state}"
+export XDG_DOWNLOAD_DIR="${XDG_DOWNLOAD_DIR:-${HOME}/Downloads}"
+export XDG_DOCUMENTS_DIR="${XDG_DOCUMENTS_DIR:-${HOME}/Documents}"
+export XDG_MUSIC_DIR="${XDG_MUSIC_DIR:-${HOME}/Music}"
+export XDG_PICTURES_DIR="${XDG_PICTURES_DIR:-${HOME}/Pictures}"
+export XDG_VIDEOS_DIR="${XDG_VIDEOS_DIR:-${HOME}/Videos}"
+
+# misc
+export GIT_ASKPASS="/usr/bin/ksshaskpass"
+export LESSHISTFILE="-"
+export MOZ_USE_XINPUT2=1
+export RSYNC_OLD_ARGS=1
+export SAL_USE_VCLPLUGIN=kf5
+export WINEDEBUG="-all"
+export WINEARCH="win32"
+export WINEPREFIX="$XDG_CONFIG_HOME/wine32"
+
+# flutter
+export FLUTTERROOT="/usr/local/flutter"
+[[ -d $FLUTTERROOT/bin ]] && export PATH="$FLUTTERROOT/bin:$PATH"
+
+# go
+export GOROOT="/usr/local/go"
+[[ -d $GOROOT/bin ]] && export PATH="$GOROOT/bin:$PATH"
+
+# tmux and ssh
+export SSH_ASKPASS="/usr/bin/ksshaskpass"
+export SSH_ASKPASS_REQUIRE="prefer"
+export SSH_AUTH_SOCK="${XDG_RUNTIME_DIR}/ssh-agent.socket"
+if [[ -n "$TMUX" || -n "$SSH_CONNECTION" ]]; then
+    export PINENTRY_USER_DATA=USE_CURSES
+    export GPG_TTY=$(tty)
+    export QT_QPA_PLATFORM=offscreen
+    export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/ssh-agent.socket"
+fi
